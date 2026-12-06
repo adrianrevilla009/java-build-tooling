@@ -6,6 +6,22 @@ A Maven reactor with a parent POM and three modules: `orders-bom`, `orders-core`
 
 Show a multi-module Maven build where one BOM pins every dependency version and the modules import it instead of repeating versions.
 
+## Structure
+
+```
+maven-bom-multimodule/
+├── pom.xml            # orders-parent: modules + pluginManagement
+├── orders-bom/        # BOM that pins dependency versions
+├── orders-core/       # library + OrderTest (JUnit 5.10.2 from the BOM)
+├── orders-app/        # application, depends on orders-core
+├── mvnw, mvnw.cmd     # Maven Wrapper
+└── .mvn/wrapper/      # wrapper config (Maven 3.9.9)
+```
+
+## Requirements
+
+Java 21. Maven is optional because the wrapper downloads 3.9.9 on first use.
+
 ## Run it
 
 ```bash

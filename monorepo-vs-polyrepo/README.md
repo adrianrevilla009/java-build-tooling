@@ -6,6 +6,26 @@
 
 Make the monorepo versus polyrepo trade-off concrete: given a changed file, list every module that must be rebuilt.
 
+## Structure
+
+```
+monorepo-vs-polyrepo/
+└── affected.py    # MODULES graph (path prefix + dependencies) and affected() walk
+```
+
+Module graph encoded in `affected.py`:
+
+| Module | Path prefix | Depends on |
+| --- | --- | --- |
+| `orders-core` | `libs/orders-core/` | none |
+| `orders-pricing` | `libs/orders-pricing/` | `orders-core` |
+| `orders-api` | `apps/orders-api/` | `orders-core`, `orders-pricing` |
+| `orders-batch` | `apps/orders-batch/` | `orders-core` |
+
+## Requirements
+
+Python 3 only; no build tool or network access.
+
 ## Run it
 
 ```bash

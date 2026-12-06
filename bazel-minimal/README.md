@@ -6,6 +6,19 @@ A `MODULE.bazel` and a `BUILD.bazel` with one `java_binary` that builds and runs
 
 Show the smallest Bazel setup for a Java 21 program: one module file that pins `rules_java` and one build file with a single target.
 
+## Structure
+
+```
+bazel-minimal/
+├── MODULE.bazel                         # module name + rules_java 7.12.2
+├── BUILD.bazel                          # java_binary //:app
+└── src/main/java/lab/orders/App.java    # self-contained Order record + main
+```
+
+## Requirements
+
+Java 21 and Bazelisk (or a Bazel 7.x install). Network access is needed on the first run to fetch `rules_java`.
+
 ## Run it
 
 ```bash

@@ -6,6 +6,20 @@ A Gradle project with a project-local build cache and `verify.sh`, which checks 
 
 Show that the Gradle build cache works: after deleting `build/`, the same inputs restore the `compileJava` output instead of recompiling.
 
+## Structure
+
+```
+gradle-build-cache/
+├── build.gradle.kts        # java-library, Java 21 toolchain
+├── settings.gradle.kts     # project-local build cache in .build-cache/
+├── verify.sh               # build, delete build/, rebuild, expect FROM-CACHE
+└── src/main/java/lab/orders/Order.java
+```
+
+## Requirements
+
+Java 21 and Gradle 8.10.2 (only to generate the wrapper once). `verify.sh` creates `.build-cache/`, which is git-ignored.
+
 ## Run it
 
 ```bash

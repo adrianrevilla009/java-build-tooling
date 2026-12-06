@@ -13,6 +13,29 @@ Six small builds for Java 21 that show how Gradle, Maven, Bazel and plain script
 | [`reproducible-builds`](./reproducible-builds) | A Maven jar with an identical SHA-256 across two builds | `./verify.sh` |
 | [`monorepo-vs-polyrepo`](./monorepo-vs-polyrepo) | An affected-modules calculator over a four-module layout | `python3 affected.py` |
 
+## Repository layout
+
+```
+java-build-tooling/
+├── gradle-convention-plugins/   # Gradle, included build with a convention plugin
+├── maven-bom-multimodule/       # Maven, BOM + parent + two modules
+├── gradle-build-cache/          # Gradle, local cache + verify.sh
+├── bazel-minimal/               # Bazel, MODULE.bazel + one java_binary
+├── reproducible-builds/         # Maven, identical jar hash + verify.sh
+├── monorepo-vs-polyrepo/        # Python, affected-modules calculator
+└── LICENSE
+```
+
+Every folder is self-contained: run commands from inside the folder, not from the repository root. Each folder README follows the same sections: Goal, Structure, Requirements, Run it, What it proves, Trade-offs, When not to use it.
+
+## Quickest check
+
+The only folder that needs nothing but Python 3 is `monorepo-vs-polyrepo`:
+
+```bash
+cd monorepo-vs-polyrepo && python3 affected.py
+```
+
 ## Prerequisites
 
 - Java 21
@@ -24,3 +47,18 @@ Six small builds for Java 21 that show how Gradle, Maven, Bazel and plain script
 ## How to read it
 
 Start with `maven-bom-multimodule`, then `gradle-convention-plugins` to compare how each tool shares configuration. The other folders are independent. Each folder README says what was run and what was not.
+
+## Verification status
+
+| Folder | Status according to its README |
+| --- | --- |
+| `monorepo-vs-polyrepo` | Run, output matches |
+| `maven-bom-multimodule` | Run with system Maven 3.8.6; the wrapper itself not executed |
+| `reproducible-builds` | Builds run by hand with equal hashes; `verify.sh` not executed |
+| `gradle-convention-plugins` | Not run (no Gradle on the authoring machine) |
+| `gradle-build-cache` | Not run (no Gradle on the authoring machine) |
+| `bazel-minimal` | Not run (no Bazel on the authoring machine) |
+
+## License
+
+See [LICENSE](./LICENSE).

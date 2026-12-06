@@ -6,6 +6,19 @@ A single-module Maven project and `verify.sh`, which builds the jar twice and co
 
 Show that a Maven jar can be byte-for-byte identical across builds by fixing `project.build.outputTimestamp` and pinning plugin versions.
 
+## Structure
+
+```
+reproducible-builds/
+├── pom.xml          # outputTimestamp + pinned compiler and jar plugins
+├── verify.sh        # two clean builds, compares SHA-256 of the jar
+└── src/main/java/lab/orders/Order.java
+```
+
+## Requirements
+
+Java 21 and Maven 3.9+ (or point `MVN` at a wrapper). The jar is written to `target/orders-repro-1.0.0.jar`.
+
 ## Run it
 
 ```bash

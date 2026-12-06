@@ -6,6 +6,21 @@ A two-module Gradle build (`orders-core`, `orders-app`) that shares its configur
 
 Share one build setup (Java 21 toolchain, JUnit BOM, test task) across modules with a convention plugin in an included build, instead of copy-pasting it or using `allprojects {}`.
 
+## Structure
+
+```
+gradle-convention-plugins/
+├── settings.gradle.kts            # includeBuild("build-logic"), includes the two modules
+├── build-logic/                   # included build with the kotlin-dsl convention plugin
+│   └── src/main/kotlin/orders.java-conventions.gradle.kts
+├── orders-core/                   # library + OrderTest
+└── orders-app/                    # application, depends on orders-core
+```
+
+## Requirements
+
+Java 21, Gradle 8.10.2 (to generate the wrapper once) and network access to Maven Central.
+
 ## Run it
 
 ```bash
